@@ -18,20 +18,17 @@ def fetch_builds(path):
     return list(store.keys())
 
 
-def fetch_versions(package, builds):
+def fetch_latest_version(package, builds):
     versions = {_.split('-')[1] for _ in builds if _.startswith(package)}
-    formatted = {format_version(_) for _ in versions}
-    return '_%7C_'.join(sorted(formatted))
+    return max(versions, key=version_key)
 
 
-def format_version(version):
-    major, minor, patch = version.split('.')
-    return '.'.join((major, minor))
+def version_key(version):
+    return tuple(int(_) for _ in version.split('.'))
 
 
 def make_icon(package, builds):
-    versions = fetch_versions(package, builds)
-    return ICONS[package].format(versions)
+    return ICONS[package].format(fetch_latest_version(package, builds))
 
 
 if __name__ == '__main__':

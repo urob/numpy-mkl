@@ -357,6 +357,9 @@ jobs:
             'mkl-service')
               # Built with meson-python; MKL is located through its CMake package
               # config, i.e. via $MKL_DIR.
+              # Keep LP64 (the default) even when numpy/scipy are ILP64: they call MKL's _64
+              # symbols, which ignore the interface layer, while -Dilp64=true would break all
+              # unsuffixed (LP64) callers.
               args="--no-build-isolation"
               case "${{ runner.os }}" in
                 # Force MSVC; meson prefers any gcc on PATH over falling back to VS.

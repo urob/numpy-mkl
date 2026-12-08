@@ -30,7 +30,7 @@ jobs:
       contents: write
     with:
       name: numpy
-      ilp64: false
+      ilp64: true
     needs: [links, mkl-service]
 
   scipy:

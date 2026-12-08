@@ -1,61 +1,80 @@
 #!/usr/bin/env python
-"""Summarize benchmark logs as a markdown table.
+"""Compare benchmark results as a markdown table.
 
-Usage: compare.py LOG_DIR
+Usage: compare.py RESULTS_DIR
 
-LOG_DIR holds the stdout of benchmarks.py runs, named `<label>-<round>.txt` (e.g.
-`mkl-1.txt`, `pypi-2.txt`). For each label, the best time across rounds is reported.
-The first label (in order of appearance after sorting) is the baseline for the ratios.
+RESULTS_DIR holds the JSON output of `benchmarks.py -o`, named `<label>-<round>.json` (e.g.
+`mkl-1.json`, `pypi-2.json`). Samples from all rounds of a label are pooled. The first
+label is the baseline: ratios are `<other> / <baseline>` of the median times per call, so
+values above 1 mean the baseline is faster.
+
+The noise column is the larger coefficient of variation (sd / mean) of the two labels. Ratios
+within a few times the noise of 1 are not meaningful.
 
 Only uses the standard library.
 """
 
-import re
+import json
+import math
+import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-LINE = re.compile(r'^(?P<name>\S+)\s*:\s*(?P<time>[\d.]+)s')
 LABELS = ('mkl', 'pypi')  # preferred column order; unknown labels follow
 
 
-def parse(path):
-    results = {}
-    for line in path.read_text().splitlines():
-        if m := LINE.match(line):
-            results[m['name']] = float(m['time'])
-    return results
+def fmt_time(t):
+    for unit, scale in (('s', 1), ('ms', 1e-3), ('us', 1e-6)):
+        if t >= scale:
+            return f'{t / scale:.2f} {unit}'
+    return f'{t * 1e9:.2f} ns'
 
 
-def main(log_dir):
-    best = defaultdict(dict)
-    for path in sorted(Path(log_dir).glob('*-*.txt')):
+def cv(samples):
+    return (
+        statistics.stdev(samples) / statistics.fmean(samples) if len(samples) > 1 else 0
+    )
+
+
+def main(results_dir):
+    samples = defaultdict(lambda: defaultdict(list))  # label -> benchmark -> samples
+    for path in sorted(Path(results_dir).glob('*-*.json')):
         label = path.stem.rsplit('-', 1)[0]
-        for name, time in parse(path).items():
-            best[label][name] = min(time, best[label].get(name, float('inf')))
+        for name, result in json.loads(path.read_text())['results'].items():
+            samples[label][name] += result['samples']
 
-    labels = [lbl for lbl in LABELS if lbl in best]
-    labels += sorted(set(best) - set(labels))
+    labels = [lbl for lbl in LABELS if lbl in samples]
+    labels += sorted(set(samples) - set(labels))
     if len(labels) < 2:  # noqa: PLR2004
-        sys.exit(f'Need logs for at least two labels in {log_dir}, found {labels}')
+        sys.exit(
+            f'Need results for at least two labels in {results_dir}, found {labels}'
+        )
 
     base, others = labels[0], labels[1:]
-    # Only compare benchmarks every label ran, so that totals cover the same work.
-    names = [n for n in best[base] if all(n in best[lbl] for lbl in labels)]
+    # Only compare benchmarks every label ran.
+    names = [n for n in samples[base] if all(n in samples[lbl] for lbl in labels)]
 
-    header = ['Benchmark', *labels, *(f'{o}/{base}' for o in others)]
+    header = ['Benchmark', *labels, *(f'{o}/{base}' for o in others), 'noise']
     print('| ' + ' | '.join(header) + ' |')
     print('|' + '---|' * len(header))
 
-    def row(name, times):
-        cells = [name, *(f'{times[lbl]:.4f}s' for lbl in labels)]
-        cells += [f'{times[o] / times[base]:.2f}x' for o in others]
+    log_ratios = defaultdict(list)
+    for name in names:
+        median = {lbl: statistics.median(samples[lbl][name]) for lbl in labels}
+        noise = max(cv(samples[lbl][name]) for lbl in labels)
+        cells = [name, *(fmt_time(median[lbl]) for lbl in labels)]
+        for o in others:
+            ratio = median[o] / median[base]
+            log_ratios[o].append(math.log(ratio))
+            cells.append(f'{ratio:.2f}x')
+        cells.append(f'{noise:.0%}')
         print('| ' + ' | '.join(cells) + ' |')
 
-    for name in names:
-        row(name, {lbl: best[lbl][name] for lbl in labels})
-
-    row('**Total**', {lbl: sum(best[lbl][n] for n in names) for lbl in labels})
+    # Geometric mean of the ratios: every benchmark counts equally, whatever its runtime.
+    cells = ['**Geometric mean**', *([''] * len(labels))]
+    cells += [f'**{math.exp(statistics.fmean(log_ratios[o])):.2f}x**' for o in others]
+    print('| ' + ' | '.join([*cells, '']) + ' |')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-$env:UV_PYTHON = "cp312"
+$env:UV_PYTHON = "cp315"
 
 $tmp = [System.IO.Path]::GetTempPath()
 $VENV_DIR = "$tmp\testenv"
@@ -35,7 +35,7 @@ Remove-Item -Path $VENV_DIR -Recurse -Force
 # conda-forge
 New-Item -ItemType Directory -Path $VENV_DIR; Push-Location $VENV_DIR
 pixi init -c conda-forge
-pixi add numpy scipy "libblas=*=*mkl" "liblapack=*=*mkl"
+pixi add "python=3.15.*" numpy scipy "libblas=*=*mkl" "liblapack=*=*mkl"
 pixi run python "$PSScriptRoot\benchmarks.py"
 Pop-Location
 Remove-Item -Path $VENV_DIR -Recurse -Force
@@ -43,7 +43,7 @@ Remove-Item -Path $VENV_DIR -Recurse -Force
 # anaconda
 New-Item -ItemType Directory -Path $VENV_DIR; Push-Location $VENV_DIR
 pixi init -c anaconda
-pixi add numpy scipy
+pixi add "python=3.15.*" numpy scipy
 pixi run python "$PSScriptRoot\benchmarks.py"
 Pop-Location
 Remove-Item -Path $VENV_DIR -Recurse -Force

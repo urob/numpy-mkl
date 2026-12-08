@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-export UV_PYTHON=cp312
+export UV_PYTHON=cp315
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 VENV_DIR="${HOME}"/testenv
@@ -32,7 +32,7 @@ rm -rf ${VENV_DIR}
 # conda-forge
 mkdir "$VENV_DIR" && pushd "$VENV_DIR"
 pixi init -c conda-forge
-pixi add numpy scipy "libblas=*=*mkl" "liblapack=*=*mkl"
+pixi add "python=3.15.*" numpy scipy "libblas=*=*mkl" "liblapack=*=*mkl"
 pixi run python "${SCRIPT_DIR}"/benchmarks.py
 popd
 rm -rf ${VENV_DIR}
@@ -40,7 +40,7 @@ rm -rf ${VENV_DIR}
 # anaconda
 mkdir "$VENV_DIR" && pushd "$VENV_DIR"
 pixi init -c anaconda
-pixi add numpy scipy
+pixi add "python=3.15.*" numpy scipy
 pixi run python "${SCRIPT_DIR}"/benchmarks.py
 popd
 rm -rf ${VENV_DIR}

@@ -22,11 +22,15 @@ on:
       rounds:
         type: number
         default: 2
-        description: "Alternating MKL/PyPI rounds per job (the best time per benchmark is kept)"
+        description: "Alternating MKL/PyPI rounds per job (samples are pooled across rounds)"
+      threads:
+        type: string
+        default: ""
+        description: "BLAS/LAPACK thread count (default: each library's own default)"
       python-version:
         type: string
-        default: "3.14"
-        description: "Python version"
+        default: "3.15"
+        description: "Python version (>= 3.15, needed by benchmarks.py)"
 
 permissions:
   contents: read
@@ -86,7 +90,7 @@ jobs:
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             vendor=$(powershell -NoProfile -c "(Get-CimInstance Win32_Processor).Manufacturer" | tr -d '\r')
-            model=$(powershell -NoProfile -c "(Get-CimInstance Win32_Processor).Name" | tr -d '\r')
+            model=$(powershell -NoProfile -c "(Get-CimInstance Win32_Processor).Name.Trim()" | tr -d '\r')
             clzero="n/a"  # Not exposed on Windows without a CPUID tool
           else
             lscpu
@@ -147,6 +151,7 @@ jobs:
       - name: Run benchmarks
         env:
           ROUNDS: ${{ inputs.rounds }}
+          THREADS: ${{ inputs.threads }}
         run: |
           mkdir -p logs
           # Alternate the order across rounds, so neither build is consistently run on a
@@ -156,7 +161,8 @@ jobs:
             for label in $order; do
               [[ "$label" == mkl ]] && py="$MKL_PY" || py="$PYPI_PY"
               echo "::group::$label (round $round)"
-              "$py" benchmarks/benchmarks.py | tee "logs/$label-$round.txt"
+              "$py" benchmarks/benchmarks.py -o "logs/$label-$round.json" \
+                ${THREADS:+--threads "$THREADS"}
               echo "::endgroup::"
             done
           done
@@ -171,7 +177,8 @@ jobs:
             echo
             echo "${CPU_COUNT} CPUs, clzero: ${CPU_CLZERO}, numpy ${NUMPY_VERSION}," \
               "scipy ${SCIPY_VERSION}, Python ${{ inputs.python-version }}."
-            echo "Best of ${{ inputs.rounds }} rounds; ratios above 1 mean MKL is faster."
+            echo "Median time per call over ${{ inputs.rounds }} round(s);" \
+              "ratios above 1 mean MKL is faster. Noise is the larger sd/mean of the two."
             echo
             "$MKL_PY" benchmarks/compare.py logs
           } | tee logs/summary.md >>$GITHUB_STEP_SUMMARY

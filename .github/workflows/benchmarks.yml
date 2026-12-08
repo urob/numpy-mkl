@@ -1,0 +1,182 @@
+name: Benchmarks
+run-name: "Benchmarks (${{ inputs.runner }}, ${{ inputs.repeats }}x, Python ${{ inputs.python-version }})"
+
+# Benchmarks the latest NumPy/SciPy wheels from this index against the PyPI wheels of the same
+# versions. GitHub assigns runners with either AMD or Intel CPUs at random, so each runner is
+# sampled several times; the summary of every job reports which CPU it got. E.g.
+#   gh workflow run benchmarks.yml                                   # both OSes, 3 samples each
+#   gh workflow run benchmarks.yml -f runner=ubuntu-latest -f repeats=6
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        type: choice
+        options: [all, ubuntu-latest, windows-2022]
+        default: all
+        description: "Runner(s) to benchmark on"
+      repeats:
+        type: number
+        default: 3
+        description: "Number of jobs per runner (to sample different CPUs)"
+      rounds:
+        type: number
+        default: 2
+        description: "Alternating MKL/PyPI rounds per job (the best time per benchmark is kept)"
+      python-version:
+        type: string
+        default: "3.14"
+        description: "Python version"
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Build matrix
+        id: matrix
+        env:
+          RUNNER: ${{ inputs.runner }}
+          REPEATS: ${{ inputs.repeats }}
+        run: |
+          if [[ "$RUNNER" == "all" ]]; then
+            runners='["ubuntu-latest", "windows-2022"]'
+          else
+            runners="[\"$RUNNER\"]"
+          fi
+          matrix=$(jq -nc --argjson r "$runners" --argjson n "$REPEATS" \
+            '{runner: $r, sample: [range(1; $n + 1)]}')
+          echo "matrix=$matrix" >>$GITHUB_OUTPUT
+          echo "$matrix"
+
+  #-----------------------------------------------------------------------------------------------
+  benchmark:
+    name: ${{ matrix.runner }} (${{ matrix.sample }})
+    needs: meta
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix: ${{ fromJson(needs.meta.outputs.matrix) }}
+      fail-fast: false
+    defaults:
+      run:
+        shell: bash
+    env:
+      UV_PYTHON_PREFERENCE: only-managed
+      # Mitigate intermittent 503 issues with the GitHub Pages index.
+      UV_HTTP_RETRIES: 10
+      INDEX_URL: https://urob.github.io/numpy-mkl
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: ${{ inputs.python-version }}
+          version-file: "pyproject.toml"
+          enable-cache: false
+
+      - name: CPU info
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            vendor=$(powershell -NoProfile -c "(Get-CimInstance Win32_Processor).Manufacturer" | tr -d '\r')
+            model=$(powershell -NoProfile -c "(Get-CimInstance Win32_Processor).Name" | tr -d '\r')
+            clzero="n/a"  # Not exposed on Windows without a CPUID tool
+          else
+            lscpu
+            vendor=$(lscpu | sed -n 's/^Vendor ID: *//p' | head -1)
+            model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
+            grep -qw clzero /proc/cpuinfo && clzero=yes || clzero=no
+          fi
+          echo "CPU_VENDOR=$vendor" >>$GITHUB_ENV
+          echo "CPU_MODEL=$model" >>$GITHUB_ENV
+          echo "CPU_CLZERO=$clzero" >>$GITHUB_ENV
+          echo "CPU_COUNT=$(nproc)" >>$GITHUB_ENV
+          echo "$vendor / $model / clzero=$clzero / $(nproc) CPUs"
+
+      - name: Set up environments
+        run: |
+          # Relative paths, since Git Bash paths (/d/a/...) are not understood by uv on Windows.
+          if [[ "$RUNNER_OS" == "Windows" ]]; then py=Scripts/python.exe; else py=bin/python; fi
+          mkl_py="venv-mkl/$py"
+          pypi_py="venv-pypi/$py"
+          echo "MKL_PY=$mkl_py" >>$GITHUB_ENV
+          echo "PYPI_PY=$pypi_py" >>$GITHUB_ENV
+
+          # Latest versions available from this index. uv's default first-index strategy takes
+          # numpy and scipy from here and everything else from PyPI.
+          uv venv venv-mkl
+          uv pip install --python "$mkl_py" --index "$INDEX_URL" numpy scipy threadpoolctl
+          read -r np_ver sp_ver < <("$mkl_py" -c \
+            'import numpy, scipy; print(numpy.__version__, scipy.__version__)' | tr -d '\r')
+
+          # The same versions from PyPI (OpenBLAS).
+          uv venv venv-pypi
+          uv pip install --python "$pypi_py" "numpy==$np_ver" "scipy==$sp_ver" threadpoolctl
+
+          echo "NUMPY_VERSION=$np_ver" >>$GITHUB_ENV
+          echo "SCIPY_VERSION=$sp_ver" >>$GITHUB_ENV
+
+      - name: Check environments
+        run: |
+          # Fail early if either environment picked up the wrong BLAS.
+          check='
+          import sys, importlib
+          for name in ("numpy", "scipy"):
+              mod = importlib.import_module(name)
+              blas = mod.show_config(mode="dicts")["Build Dependencies"]["blas"]["name"]
+              print(f"{name} {mod.__version__}: {blas}")
+              if sys.argv[1] not in blas:
+                  sys.exit(f"{name}: expected {sys.argv[1]}, got {blas}")
+          '
+          "$MKL_PY" -c "$check" mkl
+          "$PYPI_PY" -c "$check" openblas
+
+          for py in "$MKL_PY" "$PYPI_PY"; do
+            echo "::group::Runtime info ($py)"
+            "$py" -c 'import numpy; numpy.show_runtime()'
+            echo "::endgroup::"
+          done
+
+      - name: Run benchmarks
+        env:
+          ROUNDS: ${{ inputs.rounds }}
+        run: |
+          mkdir -p logs
+          # Alternate the order across rounds, so neither build is consistently run on a
+          # warmer (or more contended) machine.
+          for round in $(seq "$ROUNDS"); do
+            if (( round % 2 )); then order="mkl pypi"; else order="pypi mkl"; fi
+            for label in $order; do
+              [[ "$label" == mkl ]] && py="$MKL_PY" || py="$PYPI_PY"
+              echo "::group::$label (round $round)"
+              "$py" benchmarks/benchmarks.py | tee "logs/$label-$round.txt"
+              echo "::endgroup::"
+            done
+          done
+
+      - name: Summarize
+        env:
+          RUNNER_LABEL: ${{ matrix.runner }}
+          SAMPLE: ${{ matrix.sample }}
+        run: |
+          {
+            echo "### ${RUNNER_LABEL} (${SAMPLE}): ${CPU_VENDOR}, ${CPU_MODEL}"
+            echo
+            echo "${CPU_COUNT} CPUs, clzero: ${CPU_CLZERO}, numpy ${NUMPY_VERSION}," \
+              "scipy ${SCIPY_VERSION}, Python ${{ inputs.python-version }}."
+            echo "Best of ${{ inputs.rounds }} rounds; ratios above 1 mean MKL is faster."
+            echo
+            "$MKL_PY" benchmarks/compare.py logs
+          } | tee logs/summary.md >>$GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: benchmarks-${{ matrix.runner }}-${{ matrix.sample }}
+          path: logs/

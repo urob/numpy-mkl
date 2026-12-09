@@ -95,6 +95,34 @@ gh run download -R <user>/numpy-mkl
 The last command let's you select the wheels to download. Alternatively, the wheels can also be
 downloaded from the "Actions" tab on GitHub.
 
+## Benchmarks
+
+The following table shows the geometric mean of speedups of MKL vs. OpenBLAS for a variety of
+[benchmarks](benchmarks/benchmarks.py) (numbers above 1.0 mean MKL is faster). Benchmarks fall
+in roughly three categories, averaged over small, medium and large problem sizes.
+
+- **Decompositions:** eigenvalues (general and symmetric), QR, SVD, least squares
+- **Solvers:** Cholesky, determinant, inverse, linear systems (single and batched)
+- **Products:** matrix-matrix, matrix-vector, Gram matrix (`X.T @ X`)
+
+All benchmarks were run using NumPy 2.5.5 and SciPy 1.18.1 on Python 3.15.2. Both libraries use
+their default thread counts: MKL one thread per physical core, OpenBLAS one per logical CPU.
+
+| CPU                   | OS      | Threads (MKL / OpenBLAS) | Overall | Decompositions | Solvers | Products |
+| --------------------- | ------- | -----------------------: | ------: | -------------: | ------: | -------: |
+| Intel Xeon W5-2455X   | Linux   |                  12 / 24 |    1.60 |           1.85 |    1.41 |     1.56 |
+| Intel Xeon W5-2455X   | Windows |                  12 / 24 |    3.48 |           5.08 |    2.99 |     2.38 |
+| AMD EPYC 9V45 (Zen 5) | Linux   |                    2 / 4 |    0.90 |           1.05 |    0.91 |     0.68 |
+| AMD EPYC 9V45 (Zen 5) | Windows |                    2 / 4 |    1.11 |           1.55 |    1.08 |     0.67 |
+
+To run the suite locally:
+
+```sh
+python benchmarks/benchmarks.py -o results/mkl-1.json   # in a MKL environment
+python benchmarks/benchmarks.py -o results/pypi-1.json  # in a openBLAS environment
+python benchmarks/compare.py ./results
+```
+
 ## Alternatives
 
 The usual way to obtain MKL-accelerated NumPy and SciPy packages is through
@@ -102,11 +130,11 @@ The usual way to obtain MKL-accelerated NumPy and SciPy packages is through
 this repository is to provide an alternative for users who prefer to use `pip` or `uv` for package
 management. Other alternatives are listed below.
 
-|                                                                                                                                 |  Windows | Linux | Notes                      |
-| ------------------------------------------------------------------------------------------------------------------------------- |  ------- | ----- | -------------------------- |
-| This repository                                                                                                                 |  Yes     | Yes   |                            |
-| [Intel(r) Distribution for Python](https://www.intel.com/content/www/us/en/developer/tools/oneapi/distribution-for-python.html) |  Yes     | Yes   | Does not support NumPy 2.x |
-| [Numpy-mkl-wheels](https://github.com/cgohlke/numpy-mkl-wheels)                                                                 |  Yes     | No    | Manual install only        |
+|                                                                                                                                 | Windows | Linux | Notes                      |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------- | ----- | -------------------------- |
+| This repository                                                                                                                 | Yes     | Yes   |                            |
+| [Intel(r) Distribution for Python](https://www.intel.com/content/www/us/en/developer/tools/oneapi/distribution-for-python.html) | Yes     | Yes   | Does not support NumPy 2.x |
+| [Numpy-mkl-wheels](https://github.com/cgohlke/numpy-mkl-wheels)                                                                 | Yes     | No    | Manual install only        |
 
 ## Technical details
 

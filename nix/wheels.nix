@@ -8,19 +8,19 @@
 {
   "3.12" = {
     intel-cmplr-lib-ur = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/d3/9c/796be24918e09a1318cb8a09b54130e7f0fe602054ec43e7d71bafa812c8/intel_cmplr_lib_ur-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-W0Vp7Mx0G8nMurlaaN8WyYX3QDS9rEal4dyrzAy7v6U=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/10/19/ff68ffe779e5f9d0431e20cf016c15e2bed0b67c9adc3d76329a75d4656e/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-cfJI5uFjb13hQOWiyj/7idVUJpo5afL4si1oGax9LPY=";
     };
     intel-openmp = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/15/1d/d35b51b466e85d21c4e92f5e0cbbebe81450779bd6d3e0d6e3ae78b1c3aa/intel_openmp-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-PV/zf3f8ZQC/LxXWbw18Ci3UvaJtVjlurYD3FAs7v38=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/ef/bd/d1e8fad6999a1f281f6034565d43a8d5e1472635ce35e53e300fc4cac86b/intel_openmp-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-1lkt7pIZCboTuuSgoL/Ya81M+W11ZwqUqS5ZhABIfkU=";
     };
     mkl = {
-      version = "2026.2.2";
-      url = "https://files.pythonhosted.org/packages/79/bb/558b5279eaf1e830371d061c52dc81ed21fd15e15cb3bde14db00d8e7477/mkl-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-2mpNIpISvRCJKf6rkX4lC77XATILhP3sR2duMTxOYVI=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/9b/bf/383e5de35435bf44813fe71b9b094f344752c99af456b5a65712e0f4f5f7/mkl-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-is58D+FoHW7dXojK7JfOpSzFc6gu2/7+tu8mO7TogDQ=";
     };
     mkl-service = {
       version = "2.9.0";
@@ -38,36 +38,36 @@
       hash = "sha256-F4kTg3Wnf2zL3utZwCEMMMDGwJALr0LtIPUUhT9uFv0=";
     };
     tbb = {
-      version = "2023.2.0";
-      url = "https://files.pythonhosted.org/packages/59/fd/8ca476c7b2513b1e64e08d3f5404c8ed19b34d0213000b5e23b3a91676c2/tbb-2023.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-fYBhW26XDxFnH6BbbqqUg6yGT7/lJawoAnGnizeHC3w=";
+      version = "2023.3.0";
+      url = "https://files.pythonhosted.org/packages/c6/b8/e0bdb87b49975cb183c74a81b3967df3c88a49a2669541c06d6e4b0973d7/tbb-2023.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-rYhKi3svfcyA+/yZW41Ud4pzsaLL59z56GciTM/qJe0=";
     };
     tcmlib = {
-      version = "1.6.0";
-      url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d989c1f5ec2ea697a6885165570c69d9fa50bfbde8195d26/tcmlib-1.6.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-RsJJGYi/0YxHM+6wispqOGcGpJe5LMUdFV833eoAPBQ=";
+      version = "1.7.0";
+      url = "https://files.pythonhosted.org/packages/84/5e/c04170b254b1a963c39aa8b084c28fac2d6975fc6dd7a4e3253f2aa3d0d6/tcmlib-1.7.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-5pfbg+auqJhU3bEo+Tg07OsDQVNYw/9/3nxHktrcJdU=";
     };
     umf = {
-      version = "1.2.0";
-      url = "https://files.pythonhosted.org/packages/e9/98/4df9fdfac2af58f63652936c6f90c4dbf7c237f6aed2c4310c9583e177b0/umf-1.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-I40Yb92enA/hSJ2pWxmwt5BF/ibEqpi9CgIqKjYDwZU=";
+      version = "1.3.0";
+      url = "https://files.pythonhosted.org/packages/af/ea/83fe94beb0fa9f1f53ee279a4584408f9fb3569568de72579817106ab171/umf-1.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-JUKJWfT+kinRlR4kgfRng0sOydfWrKWev4uY9LCt+D8=";
     };
   };
   "3.13" = {
     intel-cmplr-lib-ur = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/d3/9c/796be24918e09a1318cb8a09b54130e7f0fe602054ec43e7d71bafa812c8/intel_cmplr_lib_ur-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-W0Vp7Mx0G8nMurlaaN8WyYX3QDS9rEal4dyrzAy7v6U=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/10/19/ff68ffe779e5f9d0431e20cf016c15e2bed0b67c9adc3d76329a75d4656e/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-cfJI5uFjb13hQOWiyj/7idVUJpo5afL4si1oGax9LPY=";
     };
     intel-openmp = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/15/1d/d35b51b466e85d21c4e92f5e0cbbebe81450779bd6d3e0d6e3ae78b1c3aa/intel_openmp-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-PV/zf3f8ZQC/LxXWbw18Ci3UvaJtVjlurYD3FAs7v38=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/ef/bd/d1e8fad6999a1f281f6034565d43a8d5e1472635ce35e53e300fc4cac86b/intel_openmp-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-1lkt7pIZCboTuuSgoL/Ya81M+W11ZwqUqS5ZhABIfkU=";
     };
     mkl = {
-      version = "2026.2.2";
-      url = "https://files.pythonhosted.org/packages/79/bb/558b5279eaf1e830371d061c52dc81ed21fd15e15cb3bde14db00d8e7477/mkl-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-2mpNIpISvRCJKf6rkX4lC77XATILhP3sR2duMTxOYVI=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/9b/bf/383e5de35435bf44813fe71b9b094f344752c99af456b5a65712e0f4f5f7/mkl-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-is58D+FoHW7dXojK7JfOpSzFc6gu2/7+tu8mO7TogDQ=";
     };
     mkl-service = {
       version = "2.9.0";
@@ -85,36 +85,36 @@
       hash = "sha256-G5hunGz36NpHdSKXA/aPNFxquOaQhajkx7jZiK4SN+0=";
     };
     tbb = {
-      version = "2023.2.0";
-      url = "https://files.pythonhosted.org/packages/59/fd/8ca476c7b2513b1e64e08d3f5404c8ed19b34d0213000b5e23b3a91676c2/tbb-2023.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-fYBhW26XDxFnH6BbbqqUg6yGT7/lJawoAnGnizeHC3w=";
+      version = "2023.3.0";
+      url = "https://files.pythonhosted.org/packages/c6/b8/e0bdb87b49975cb183c74a81b3967df3c88a49a2669541c06d6e4b0973d7/tbb-2023.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-rYhKi3svfcyA+/yZW41Ud4pzsaLL59z56GciTM/qJe0=";
     };
     tcmlib = {
-      version = "1.6.0";
-      url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d989c1f5ec2ea697a6885165570c69d9fa50bfbde8195d26/tcmlib-1.6.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-RsJJGYi/0YxHM+6wispqOGcGpJe5LMUdFV833eoAPBQ=";
+      version = "1.7.0";
+      url = "https://files.pythonhosted.org/packages/84/5e/c04170b254b1a963c39aa8b084c28fac2d6975fc6dd7a4e3253f2aa3d0d6/tcmlib-1.7.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-5pfbg+auqJhU3bEo+Tg07OsDQVNYw/9/3nxHktrcJdU=";
     };
     umf = {
-      version = "1.2.0";
-      url = "https://files.pythonhosted.org/packages/e9/98/4df9fdfac2af58f63652936c6f90c4dbf7c237f6aed2c4310c9583e177b0/umf-1.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-I40Yb92enA/hSJ2pWxmwt5BF/ibEqpi9CgIqKjYDwZU=";
+      version = "1.3.0";
+      url = "https://files.pythonhosted.org/packages/af/ea/83fe94beb0fa9f1f53ee279a4584408f9fb3569568de72579817106ab171/umf-1.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-JUKJWfT+kinRlR4kgfRng0sOydfWrKWev4uY9LCt+D8=";
     };
   };
   "3.14" = {
     intel-cmplr-lib-ur = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/d3/9c/796be24918e09a1318cb8a09b54130e7f0fe602054ec43e7d71bafa812c8/intel_cmplr_lib_ur-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-W0Vp7Mx0G8nMurlaaN8WyYX3QDS9rEal4dyrzAy7v6U=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/10/19/ff68ffe779e5f9d0431e20cf016c15e2bed0b67c9adc3d76329a75d4656e/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-cfJI5uFjb13hQOWiyj/7idVUJpo5afL4si1oGax9LPY=";
     };
     intel-openmp = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/15/1d/d35b51b466e85d21c4e92f5e0cbbebe81450779bd6d3e0d6e3ae78b1c3aa/intel_openmp-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-PV/zf3f8ZQC/LxXWbw18Ci3UvaJtVjlurYD3FAs7v38=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/ef/bd/d1e8fad6999a1f281f6034565d43a8d5e1472635ce35e53e300fc4cac86b/intel_openmp-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-1lkt7pIZCboTuuSgoL/Ya81M+W11ZwqUqS5ZhABIfkU=";
     };
     mkl = {
-      version = "2026.2.2";
-      url = "https://files.pythonhosted.org/packages/79/bb/558b5279eaf1e830371d061c52dc81ed21fd15e15cb3bde14db00d8e7477/mkl-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-2mpNIpISvRCJKf6rkX4lC77XATILhP3sR2duMTxOYVI=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/9b/bf/383e5de35435bf44813fe71b9b094f344752c99af456b5a65712e0f4f5f7/mkl-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-is58D+FoHW7dXojK7JfOpSzFc6gu2/7+tu8mO7TogDQ=";
     };
     mkl-service = {
       version = "2.9.0";
@@ -132,36 +132,36 @@
       hash = "sha256-sZyEHDLGDx0kW3C1+zkn3FWtMSt0vTBIj3C9qr+4c0c=";
     };
     tbb = {
-      version = "2023.2.0";
-      url = "https://files.pythonhosted.org/packages/59/fd/8ca476c7b2513b1e64e08d3f5404c8ed19b34d0213000b5e23b3a91676c2/tbb-2023.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-fYBhW26XDxFnH6BbbqqUg6yGT7/lJawoAnGnizeHC3w=";
+      version = "2023.3.0";
+      url = "https://files.pythonhosted.org/packages/c6/b8/e0bdb87b49975cb183c74a81b3967df3c88a49a2669541c06d6e4b0973d7/tbb-2023.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-rYhKi3svfcyA+/yZW41Ud4pzsaLL59z56GciTM/qJe0=";
     };
     tcmlib = {
-      version = "1.6.0";
-      url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d989c1f5ec2ea697a6885165570c69d9fa50bfbde8195d26/tcmlib-1.6.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-RsJJGYi/0YxHM+6wispqOGcGpJe5LMUdFV833eoAPBQ=";
+      version = "1.7.0";
+      url = "https://files.pythonhosted.org/packages/84/5e/c04170b254b1a963c39aa8b084c28fac2d6975fc6dd7a4e3253f2aa3d0d6/tcmlib-1.7.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-5pfbg+auqJhU3bEo+Tg07OsDQVNYw/9/3nxHktrcJdU=";
     };
     umf = {
-      version = "1.2.0";
-      url = "https://files.pythonhosted.org/packages/e9/98/4df9fdfac2af58f63652936c6f90c4dbf7c237f6aed2c4310c9583e177b0/umf-1.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-I40Yb92enA/hSJ2pWxmwt5BF/ibEqpi9CgIqKjYDwZU=";
+      version = "1.3.0";
+      url = "https://files.pythonhosted.org/packages/af/ea/83fe94beb0fa9f1f53ee279a4584408f9fb3569568de72579817106ab171/umf-1.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-JUKJWfT+kinRlR4kgfRng0sOydfWrKWev4uY9LCt+D8=";
     };
   };
   "3.15" = {
     intel-cmplr-lib-ur = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/d3/9c/796be24918e09a1318cb8a09b54130e7f0fe602054ec43e7d71bafa812c8/intel_cmplr_lib_ur-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-W0Vp7Mx0G8nMurlaaN8WyYX3QDS9rEal4dyrzAy7v6U=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/10/19/ff68ffe779e5f9d0431e20cf016c15e2bed0b67c9adc3d76329a75d4656e/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-cfJI5uFjb13hQOWiyj/7idVUJpo5afL4si1oGax9LPY=";
     };
     intel-openmp = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/15/1d/d35b51b466e85d21c4e92f5e0cbbebe81450779bd6d3e0d6e3ae78b1c3aa/intel_openmp-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-PV/zf3f8ZQC/LxXWbw18Ci3UvaJtVjlurYD3FAs7v38=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/ef/bd/d1e8fad6999a1f281f6034565d43a8d5e1472635ce35e53e300fc4cac86b/intel_openmp-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-1lkt7pIZCboTuuSgoL/Ya81M+W11ZwqUqS5ZhABIfkU=";
     };
     mkl = {
-      version = "2026.2.2";
-      url = "https://files.pythonhosted.org/packages/79/bb/558b5279eaf1e830371d061c52dc81ed21fd15e15cb3bde14db00d8e7477/mkl-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-2mpNIpISvRCJKf6rkX4lC77XATILhP3sR2duMTxOYVI=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/9b/bf/383e5de35435bf44813fe71b9b094f344752c99af456b5a65712e0f4f5f7/mkl-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-is58D+FoHW7dXojK7JfOpSzFc6gu2/7+tu8mO7TogDQ=";
     };
     mkl-service = {
       version = "2.9.0";
@@ -179,36 +179,36 @@
       hash = "sha256-h+K7MCdgp1xml9GjmOWsl40LekPDe1m/bqbaeX1NXEU=";
     };
     tbb = {
-      version = "2023.2.0";
-      url = "https://files.pythonhosted.org/packages/59/fd/8ca476c7b2513b1e64e08d3f5404c8ed19b34d0213000b5e23b3a91676c2/tbb-2023.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-fYBhW26XDxFnH6BbbqqUg6yGT7/lJawoAnGnizeHC3w=";
+      version = "2023.3.0";
+      url = "https://files.pythonhosted.org/packages/c6/b8/e0bdb87b49975cb183c74a81b3967df3c88a49a2669541c06d6e4b0973d7/tbb-2023.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-rYhKi3svfcyA+/yZW41Ud4pzsaLL59z56GciTM/qJe0=";
     };
     tcmlib = {
-      version = "1.6.0";
-      url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d989c1f5ec2ea697a6885165570c69d9fa50bfbde8195d26/tcmlib-1.6.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-RsJJGYi/0YxHM+6wispqOGcGpJe5LMUdFV833eoAPBQ=";
+      version = "1.7.0";
+      url = "https://files.pythonhosted.org/packages/84/5e/c04170b254b1a963c39aa8b084c28fac2d6975fc6dd7a4e3253f2aa3d0d6/tcmlib-1.7.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-5pfbg+auqJhU3bEo+Tg07OsDQVNYw/9/3nxHktrcJdU=";
     };
     umf = {
-      version = "1.2.0";
-      url = "https://files.pythonhosted.org/packages/e9/98/4df9fdfac2af58f63652936c6f90c4dbf7c237f6aed2c4310c9583e177b0/umf-1.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-I40Yb92enA/hSJ2pWxmwt5BF/ibEqpi9CgIqKjYDwZU=";
+      version = "1.3.0";
+      url = "https://files.pythonhosted.org/packages/af/ea/83fe94beb0fa9f1f53ee279a4584408f9fb3569568de72579817106ab171/umf-1.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-JUKJWfT+kinRlR4kgfRng0sOydfWrKWev4uY9LCt+D8=";
     };
   };
   "3.15t" = {
     intel-cmplr-lib-ur = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/d3/9c/796be24918e09a1318cb8a09b54130e7f0fe602054ec43e7d71bafa812c8/intel_cmplr_lib_ur-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-W0Vp7Mx0G8nMurlaaN8WyYX3QDS9rEal4dyrzAy7v6U=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/10/19/ff68ffe779e5f9d0431e20cf016c15e2bed0b67c9adc3d76329a75d4656e/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-cfJI5uFjb13hQOWiyj/7idVUJpo5afL4si1oGax9LPY=";
     };
     intel-openmp = {
-      version = "2026.2.1";
-      url = "https://files.pythonhosted.org/packages/15/1d/d35b51b466e85d21c4e92f5e0cbbebe81450779bd6d3e0d6e3ae78b1c3aa/intel_openmp-2026.2.1-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-PV/zf3f8ZQC/LxXWbw18Ci3UvaJtVjlurYD3FAs7v38=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/ef/bd/d1e8fad6999a1f281f6034565d43a8d5e1472635ce35e53e300fc4cac86b/intel_openmp-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-1lkt7pIZCboTuuSgoL/Ya81M+W11ZwqUqS5ZhABIfkU=";
     };
     mkl = {
-      version = "2026.2.2";
-      url = "https://files.pythonhosted.org/packages/79/bb/558b5279eaf1e830371d061c52dc81ed21fd15e15cb3bde14db00d8e7477/mkl-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-2mpNIpISvRCJKf6rkX4lC77XATILhP3sR2duMTxOYVI=";
+      version = "2026.3.0";
+      url = "https://files.pythonhosted.org/packages/9b/bf/383e5de35435bf44813fe71b9b094f344752c99af456b5a65712e0f4f5f7/mkl-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-is58D+FoHW7dXojK7JfOpSzFc6gu2/7+tu8mO7TogDQ=";
     };
     mkl-service = {
       version = "2.9.0";
@@ -226,19 +226,19 @@
       hash = "sha256-c09dL1IgVQsfz6iUWCyI7GJk1NVIYS8lZmCGz7ql0/o=";
     };
     tbb = {
-      version = "2023.2.0";
-      url = "https://files.pythonhosted.org/packages/59/fd/8ca476c7b2513b1e64e08d3f5404c8ed19b34d0213000b5e23b3a91676c2/tbb-2023.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-fYBhW26XDxFnH6BbbqqUg6yGT7/lJawoAnGnizeHC3w=";
+      version = "2023.3.0";
+      url = "https://files.pythonhosted.org/packages/c6/b8/e0bdb87b49975cb183c74a81b3967df3c88a49a2669541c06d6e4b0973d7/tbb-2023.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-rYhKi3svfcyA+/yZW41Ud4pzsaLL59z56GciTM/qJe0=";
     };
     tcmlib = {
-      version = "1.6.0";
-      url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d989c1f5ec2ea697a6885165570c69d9fa50bfbde8195d26/tcmlib-1.6.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-RsJJGYi/0YxHM+6wispqOGcGpJe5LMUdFV833eoAPBQ=";
+      version = "1.7.0";
+      url = "https://files.pythonhosted.org/packages/84/5e/c04170b254b1a963c39aa8b084c28fac2d6975fc6dd7a4e3253f2aa3d0d6/tcmlib-1.7.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-5pfbg+auqJhU3bEo+Tg07OsDQVNYw/9/3nxHktrcJdU=";
     };
     umf = {
-      version = "1.2.0";
-      url = "https://files.pythonhosted.org/packages/e9/98/4df9fdfac2af58f63652936c6f90c4dbf7c237f6aed2c4310c9583e177b0/umf-1.2.0-py2.py3-none-manylinux_2_28_x86_64.whl";
-      hash = "sha256-I40Yb92enA/hSJ2pWxmwt5BF/ibEqpi9CgIqKjYDwZU=";
+      version = "1.3.0";
+      url = "https://files.pythonhosted.org/packages/af/ea/83fe94beb0fa9f1f53ee279a4584408f9fb3569568de72579817106ab171/umf-1.3.0-py2.py3-none-manylinux_2_28_x86_64.whl";
+      hash = "sha256-JUKJWfT+kinRlR4kgfRng0sOydfWrKWev4uY9LCt+D8=";
     };
   };
 }

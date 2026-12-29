@@ -755,6 +755,46 @@
   "numpy-2.5.5-cp315t-windows": {
     "mkl": "2026.2.1"
   },
+  "numpy-2.6.0-cp312-linux": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp312-windows": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp313-linux": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp313-windows": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp314-linux": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp314-windows": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp315-linux": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp315-windows": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp315t-linux": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
+  "numpy-2.6.0-cp315t-windows": {
+    "ilp64": true,
+    "mkl": "2026.3.0"
+  },
   "scipy-1.15.2-cp310-linux": {
     "mkl": "2025.1.0"
   },

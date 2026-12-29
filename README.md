@@ -1,6 +1,6 @@
 # numpy-mkl
 
-[![NumPy](https://img.shields.io/badge/NumPy-2.5.5-013243)](https://urob.github.io/numpy-mkl/numpy/)
+[![NumPy](https://img.shields.io/badge/NumPy-2.6.0-013243)](https://urob.github.io/numpy-mkl/numpy/)
 [![SciPy](https://img.shields.io/badge/SciPy-1.18.1-8caae6)](https://urob.github.io/numpy-mkl/scipy/)
 [![mkl-service](https://img.shields.io/badge/mkl--service-2.9.0-3b5526)](https://urob.github.io/numpy-mkl/mkl-service/)
 [![Downloads](https://img.shields.io/github/downloads/urob/numpy-mkl/total)](https://github.com/urob/numpy-mkl/releases)

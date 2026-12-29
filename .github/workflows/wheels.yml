@@ -442,7 +442,7 @@ jobs:
 
           case "${{ inputs.name }}" in
             numpy)
-              uv pip install -r "${{ env.SRC_DIR }}"/requirements/test_requirements.txt
+              uv pip install --group "${{ env.SRC_DIR }}/pyproject.toml:test"
               uv pip install threadpoolctl
               python tools/numpy_tests.py
               ;;

@@ -1,0 +1,3 @@
+# Check out all text files with LF line endings, including on Windows (same as NumPy). In
+# particular, 'git apply' rejects CRLF patches if the target repository uses LF.
+* text=auto eol=lf

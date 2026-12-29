@@ -28,9 +28,9 @@
       hash = "sha256-VdRek72Tm8d3IXORQfbNXQn6DsiKgWZXHeCiwmd5Mto=";
     };
     numpy = {
-      version = "2.5.5";
-      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.25/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-      hash = "sha256-yVYQ+YdBkC14FkfDANXQWDY1coOEG9Vlk4Wj5HpdfrU=";
+      version = "2.6.0";
+      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.27/numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+      hash = "sha256-qnZFrVnUyP0xEF7lSFkVDPD3JjlBltbDlwSDaYnuxa8=";
     };
     scipy = {
       version = "1.18.1";
@@ -75,9 +75,9 @@
       hash = "sha256-LKOGIgtv9BTJvnddw5sK2Uhiz2MK0R9HOvhSRhb+cNk=";
     };
     numpy = {
-      version = "2.5.5";
-      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.25/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-      hash = "sha256-oSs50c2CXQD0S9p0LkZ2I6+olVlMTKOL+FSI+6TiX8A=";
+      version = "2.6.0";
+      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.27/numpy-2.6.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+      hash = "sha256-aXZxhM5cv1nGjijW28ztpg1cNMr2xplhascyp0UVZGg=";
     };
     scipy = {
       version = "1.18.1";
@@ -122,9 +122,9 @@
       hash = "sha256-h+z2QjoeDmeezWChbSVIk23oHAqJTIXqrqt3QhjtbKM=";
     };
     numpy = {
-      version = "2.5.5";
-      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.26/numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-      hash = "sha256-SnsaQwUmKcJuUs9YoP97Iv7pmAmd5jNv1pS2GIheqjQ=";
+      version = "2.6.0";
+      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.27/numpy-2.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+      hash = "sha256-f28Vup350igYftboCMQcFSDZGffakJkAvkNNuhJTfXw=";
     };
     scipy = {
       version = "1.18.1";
@@ -169,9 +169,9 @@
       hash = "sha256-b7mtqy0r9bFQQhao1lXtCosPr8t+FhjtFv1XPCCSgzk=";
     };
     numpy = {
-      version = "2.5.5";
-      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.26/numpy-2.5.5-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-      hash = "sha256-TB9HrdPCZ+896koh8X6wCt5oO88IlxEkoIL+A9Le1fY=";
+      version = "2.6.0";
+      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.27/numpy-2.6.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+      hash = "sha256-Fu1LYoWq7k84x71udANcF8PkftWWOFtAmfVLNwD3LNU=";
     };
     scipy = {
       version = "1.18.1";
@@ -216,9 +216,9 @@
       hash = "sha256-rYngkguVfKakPPPh8DTS36U3uLtQDyABMYgVr1NrQlo=";
     };
     numpy = {
-      version = "2.5.5";
-      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.26/numpy-2.5.5-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
-      hash = "sha256-3kVpjdf8+KhNkemdkN/CgUFuhGrBl+lEOqXruILG/M8=";
+      version = "2.6.0";
+      url = "https://github.com/urob/numpy-mkl/releases/download/0.3.27/numpy-2.6.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+      hash = "sha256-1bGAy8aZlS9FuIeIXWg1OBw0P8comRbaSOh6DwputYg=";
     };
     scipy = {
       version = "1.18.1";

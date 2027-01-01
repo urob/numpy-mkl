@@ -1,9 +1,9 @@
 
 ----
 
-This binary distribution of NumPy is linked against the Intel(R) Math Kernel
-Library (MKL). The library is fetched from PyPI during the installation of NumPy
-and is not bundled with this distribution.
+This binary distribution is linked against the Intel(R) oneAPI Math Kernel
+Library (MKL). The library is not bundled with this distribution. It is provided
+by the separate 'mkl' package, which is declared as a runtime dependency.
 
 ----
 

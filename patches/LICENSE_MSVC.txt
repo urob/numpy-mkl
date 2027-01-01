@@ -1,0 +1,23 @@
+This binary distribution also bundles the following software:
+
+
+Name: Microsoft Visual C++ Runtime Library
+Files: *.libs\msvcp140*.dll
+Description: bundled as a dynamically linked library. The extension modules are
+             built against the MSVC C++ standard library, which - unlike
+             vcruntime140.dll - is not shipped with CPython. delvewheel renames
+             the file to avoid clashes with other copies loaded into the same
+             process; the file contents are unmodified.
+Availability: https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+License: Microsoft Visual Studio Distributable Code terms
+  Copyright (c) Microsoft Corporation.  All rights reserved.
+
+  Redistributed in unmodified object code form as permitted by the
+  "Distributable Code" section of the Microsoft Visual Studio license terms,
+  under which this file is listed on the accompanying REDIST list.
+
+  Visual Studio license terms:
+    <https://visualstudio.microsoft.com/license-terms/>
+  REDIST list:
+    <https://aka.ms/vs/17/redistribution>
+

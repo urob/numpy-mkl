@@ -271,13 +271,17 @@ jobs:
             uv add --no-sync "mkl>=${MKL_VERSION},<$((MAJOR + 1)).0.0" mkl-service
           fi
 
-      - name: Add MKL licence
+      - name: Add third-party licenses
         working-directory: ${{ env.SRC_DIR }}
         run: |
           echo "" >>LICENSE.txt
           echo "----" >>LICENSE.txt
           echo "" >>LICENSE.txt
-          [[ "${{ inputs.name }}" == "scipy" ]] && cat LICENSES_bundled.txt >>LICENSE.txt
+          # Delvewheel vendors msvcp140.dll into the Windows wheels. Goes before the MKL notice,
+          # which ends with the full text of the MKL license.
+          if [[ "${{ runner.os }}" == "Windows" ]]; then
+            cat "${GITHUB_WORKSPACE}/patches/LICENSE_MSVC.txt" >>LICENSE.txt
+          fi
           cat "${GITHUB_WORKSPACE}/patches/LICENSE_MKL.txt" >>LICENSE.txt
         if: inputs.name != 'mkl-service'
 
@@ -296,18 +300,15 @@ jobs:
                   python -c 'import pkgconf; print(pkgconf.get_executable())')" >>$GITHUB_ENV
               ;;&
             scipy)
-              # Gcc and gfortran are required for scipy: MSVC ships no Fortran compiler and
-              # cannot compile Pythran. The image provides the MinGW-Builds toolchain in
-              # C:\mingw64\bin and puts it on PATH, so nothing needs installing. (Upstream
-              # resolves to the same toolchain; its rtools45 PATH entry holds no compilers.)
-              # Scipy 2.0 drops Fortran -- switch this probe to gcc then; gcc stays required
-              # for Pythran. Print the version: the toolchain floats with the runner image,
-              # and compiler changes shift numerical results (see tools/scipy_tests.py).
-              gfortran --version || { echo "::error::no gfortran on PATH"; exit 1; }
-
-              # Binutils' strip, from the same toolchain, is used post-build to drop the
-              # COFF symbol table MinGW leaves in every .pyd.
-              strip --version >/dev/null || { echo "::error::no strip on PATH"; exit 1; }
+              # Build scipy with clang-cl, mirroring upstream. Note that the version floats
+              # with the runner image. Once we bump to windows-2025, we may need to pin it
+              # to LLVM 22 as upstream did.
+              llvm_bin='C:\Program Files\LLVM\bin'
+              "$(cygpath -u "$llvm_bin")"/clang-cl --version ||
+                  { echo "::error::no clang-cl in $llvm_bin"; exit 1; }
+              echo "$llvm_bin" >>$GITHUB_PATH
+              echo "CC=clang-cl" >>$GITHUB_ENV
+              echo "CXX=clang-cl" >>$GITHUB_ENV
               ;;&
           esac
         if: runner.os == 'windows'
@@ -340,7 +341,7 @@ jobs:
               ;;
 
             scipy)
-              # MSVC is unable to compile Pythran, use gcc or set -Duse-pythran=false.
+              # MSVC is unable to compile Pythran, use clang-cl or set -Duse-pythran=false.
               # Scipy defaults to the g77-abi if it detects mkl, adding it here explicitly
               # as redundent fallback. If there's issues, check upstream for new recommendation.
               args="-Csetup-args=-Dblas=mkl-sdl \
@@ -382,29 +383,6 @@ jobs:
               --exclude 'libmkl*' --plat=manylinux_${plat} --strip
         if: runner.os == 'linux'
 
-      - name: Strip symbols (Windows)
-        env:
-          UV_PROJECT_ENVIRONMENT: ${{ env.BUILD_VENV }}
-        run: |
-          # MinGW leaves a COFF symbol table in every .pyd, ~40 MB per scipy wheel (~5 MB
-          # compressed). Only scipy is built with gcc; the MSVC-built packages keep their
-          # debug info in separate .pdb files that never enter the wheel, so they have
-          # nothing to strip. Mirrors upstream's tools/wheels/repair_windows.sh, which
-          # strips for the additional reason that delvewheel cannot name-mangle a .pyd
-          # carrying an overlay -- relevant here only if we ever stop excluding every DLL
-          # from vendoring. Run before delvewheel: patched binaries must not be rewritten
-          # afterwards. Paths stay absolute so that uv keeps resolving against our own
-          # pyproject.toml rather than the one in $SRC_DIR.
-          dist="${{ env.SRC_DIR }}/dist"
-          uv run --locked --only-group build-deps wheel unpack "$dist"/*.whl -d "$dist/unpacked"
-          find "$dist/unpacked" -name '*.pyd' -exec strip {} +
-
-          # 'wheel pack' rewrites RECORD with the post-strip hashes and re-derives the
-          # filename from the tags in WHEEL, so it lands back where the original was.
-          rm -f "$dist"/*.whl
-          uv run --locked --only-group build-deps wheel pack "$dist"/unpacked/* -d "$dist"
-        if: runner.os == 'windows' && inputs.name == 'scipy'
-
       - name: Repair wheel (Windows)
         env:
           UV_PROJECT_ENVIRONMENT: ${{ env.BUILD_VENV }}
@@ -412,7 +390,7 @@ jobs:
           mkdir -p wheelhouse
           uv run --locked --only-group build-deps \
               delvewheel repair "${{ env.SRC_DIR }}"/dist/*.whl -w wheelhouse \
-              --exclude mkl_rt.*.dll --exclude libsf_error_state.dll
+              --exclude mkl_rt.*.dll
         if: runner.os == 'windows'
 
       - name: Run tests
